@@ -1,99 +1,270 @@
-.import "./App.css";
+/* =====================================
+   REACT WEATHER APP
+   Lavender Mist & Midnight Blue Theme
+===================================== */
 
-function App() {
-  return (
-    <div className="WeatherApp">
-      <div className="container">
-        <div className="weather-container">
+/* Main Background */
 
-          {/* Search Form */}
-          <form className="search-form">
-            <div className="row">
-              <div className="col-9">
-                <input
-                  type="search"
-                  placeholder="Enter a city..."
-                  className="form-control search-input"
-                />
-              </div>
-
-              <div className="col-3">
-                <button
-                  type="button"
-                  className="btn search-button"
-                >
-                  Search
-                </button>
-              </div>
-            </div>
-          </form>
-
-          {/* Current Weather */}
-          <div className="weather-info">
-            <div className="row align-items-center">
-
-              <div className="col-md-7">
-                <h1>San Francisco</h1>
-
-                <p>
-                  Tuesday 19:36, moderate rain
-                  <br />
-                  Humidity: <strong>88%</strong>,
-                  Wind: <strong>12.86 km/h</strong>
-                </p>
-              </div>
-
-              <div className="col-md-5">
-                <div className="temperature">
-                  <span className="weather-icon">☁️</span>
-                  <span className="temperature-value">12</span>
-                  <span className="temperature-unit">°C</span>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          {/* Weather Forecast */}
-          <div className="weather-forecast">
-            <div className="row text-center">
-
-              {[
-                { day: "Tue", high: 15, low: 9 },
-                { day: "Wed", high: 15, low: 10 },
-                { day: "Thu", high: 14, low: 11 },
-                { day: "Fri", high: 12, low: 9 },
-                { day: "Sat", high: 13, low: 11 }
-              ].map((forecast) => (
-                <div className="col" key={forecast.day}>
-                  <div className="forecast-day">
-                    {forecast.day}
-                  </div>
-
-                  <div className="forecast-icon">
-                    ☁️
-                  </div>
-
-                  <div className="forecast-temperatures">
-                    <span>{forecast.high}°</span>
-                    <span>{forecast.low}°</span>
-                  </div>
-                </div>
-              ))}
-
-            </div>
-          </div>
-
-          {/* Footer */}
-          <footer>
-            This project was coded by Patricia Orea
-            {" "}and is open-sourced on GitHub.
-          </footer>
-
-        </div>
-      </div>
-    </div>
-  );
+body {
+  background: #f3effb;
+  font-family: Arial, sans-serif;
+  color: #25283b;
+  margin: 0;
 }
 
-export default App;
+.WeatherApp {
+  padding: 40px 0;
+  min-height: 100vh;
+}
+
+/* =====================================
+   WEATHER CARD
+===================================== */
+
+.weather-container {
+  background: #25283b;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px;
+  border-radius: 20px;
+  border: 2px solid #d8c9f0;
+  box-shadow: 0 15px 40px rgba(65, 50, 100, 0.15);
+}
+
+/* =====================================
+   SEARCH FORM
+===================================== */
+
+.search-form {
+  padding-bottom: 30px;
+  border-bottom: 1px solid #44445e;
+}
+
+.search-input {
+  background: #ede7f6;
+  border: 1px solid #d8c9f0;
+  border-radius: 8px;
+  padding: 15px;
+  font-size: 18px;
+  color: #25283b;
+}
+
+.search-input::placeholder {
+  color: #77718d;
+}
+
+.search-input:focus {
+  background: #f8f5ff;
+  color: #25283b;
+  border-color: #b8a4e3;
+  box-shadow: 0 0 0 3px rgba(184, 164, 227, 0.2);
+}
+
+.search-button {
+  background: #b8a4e3;
+  color: #171827;
+  border: none;
+  border-radius: 8px;
+  padding: 15px;
+  width: 100%;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.search-button:hover {
+  background: #d0bff2;
+  color: #171827;
+  transform: translateY(-2px);
+}
+
+/* =====================================
+   CURRENT WEATHER
+===================================== */
+
+.weather-info {
+  padding: 40px 0;
+}
+
+.weather-info h1 {
+  font-size: 48px;
+  font-weight: bold;
+  color: #f8f5ff;
+  margin-bottom: 15px;
+}
+
+.weather-info p {
+  color: #c7c3d9;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.weather-info strong {
+  color: #f4a6bc;
+}
+
+/* =====================================
+   TEMPERATURE DISPLAY
+===================================== */
+
+.temperature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weather-icon {
+  font-size: 50px;
+  margin-right: 15px;
+}
+
+.temperature-value {
+  font-size: 90px;
+  font-weight: bold;
+  color: #f8f5ff;
+  line-height: 1;
+}
+
+.temperature-unit {
+  font-size: 28px;
+  color: #c7c3d9;
+  align-self: flex-start;
+  margin-top: 20px;
+}
+
+/* =====================================
+   FIVE-DAY FORECAST
+===================================== */
+
+.weather-forecast {
+  padding: 30px 0 50px;
+}
+
+.forecast-day {
+  color: #c7c3d9;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.forecast-icon {
+  font-size: 35px;
+  margin: 15px 0;
+}
+
+.forecast-temperatures {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  color: #f4a6bc;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.forecast-temperatures span:last-child {
+  color: #d8b6d0;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+  text-align: center;
+  border-top: 1px solid #44445e;
+  padding-top: 30px;
+  color: #c7c3d9;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+  .weather-container {
+    padding: 30px;
+  }
+
+  .weather-info h1 {
+    font-size: 38px;
+  }
+
+  .temperature-value {
+    font-size: 75px;
+  }
+
+  .weather-info p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .WeatherApp {
+    padding: 20px 0;
+  }
+
+  .weather-container {
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .search-form .row {
+    --bs-gutter-x: 10px;
+  }
+
+  .search-input,
+  .search-button {
+    font-size: 14px;
+    padding: 12px 8px;
+  }
+
+  .weather-info {
+    padding: 30px 0;
+  }
+
+  .weather-info h1 {
+    font-size: 34px;
+  }
+
+  .weather-info p {
+    font-size: 14px;
+  }
+
+  .temperature {
+    margin-top: 20px;
+  }
+
+  .temperature-value {
+    font-size: 65px;
+  }
+
+  .temperature-unit {
+    font-size: 22px;
+  }
+
+  .weather-icon {
+    font-size: 35px;
+  }
+
+  .weather-forecast {
+    padding: 20px 0 40px;
+  }
+
+  .forecast-day {
+    font-size: 14px;
+  }
+
+  .forecast-icon {
+    font-size: 25px;
+  }
+
+  .forecast-temperatures {
+    font-size: 14px;
+    gap: 5px;
+  }
+
+  footer {
+    font-size: 12px;
+  }
+}
