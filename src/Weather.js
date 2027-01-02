@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import tzlookup from "tz-lookup";
 
 function Weather() {
   const [city, setCity] = useState("San Francisco");
@@ -7,42 +8,41 @@ function Weather() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // SheCodes Weather API
+  // Use your SheCodes API key for local testing
   const apiKey = "94bo483a37241b0t66efb57f3864046e";
 
-  // Format timestamp in the searched city's time zone
-  function formatDate(timestamp, cityName) {
+  // Find the city's time zone using its coordinates
+  function formatDate(timestamp, coordinates) {
     if (!timestamp) {
       return "Time unavailable";
     }
 
-    const timeZones = {
-      "san francisco": "America/Los_Angeles",
-      miami: "America/New_York",
-      rome: "Europe/Rome",
-      london: "Europe/London",
-      paris: "Europe/Paris",
-      milan: "Europe/Rome",
-      florence: "Europe/Rome",
-      "new york": "America/New_York",
-    };
+    const latitude = Number(coordinates?.latitude);
+    const longitude = Number(coordinates?.longitude);
 
-    const selectedCity = cityName?.trim().toLowerCase();
-    const timeZone = timeZones[selectedCity];
-
-    if (!timeZone) {
+    if (
+      !coordinates ||
+      !Number.isFinite(latitude) ||
+      !Number.isFinite(longitude)
+    ) {
       return "City local time unavailable";
     }
 
-    const date = new Date(timestamp * 1000);
+    try {
+      const timeZone = tzlookup(latitude, longitude);
+      const date = new Date(timestamp * 1000);
 
-    return new Intl.DateTimeFormat("en-US", {
-      weekday: "long",
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
-      timeZone: timeZone,
-    }).format(date);
+      return new Intl.DateTimeFormat("en-US", {
+        weekday: "long",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+        timeZone: timeZone,
+      }).format(date);
+    } catch (error) {
+      console.error("Time zone error:", error);
+      return "City local time unavailable";
+    }
   }
 
   // Format weather icon URL
@@ -84,7 +84,6 @@ function Weather() {
       setWeatherData(response.data);
     } catch (error) {
       console.error("Weather API error:", error);
-
       setError("Unable to retrieve weather information. Please try again.");
     } finally {
       setLoading(false);
@@ -134,7 +133,7 @@ function Weather() {
 
             <p>
               {weatherData
-                ? formatDate(weatherData.time, weatherData.city)
+                ? formatDate(weatherData.time, weatherData.coordinates)
                 : "Search to see current weather"}
               <br />
               {weatherData
