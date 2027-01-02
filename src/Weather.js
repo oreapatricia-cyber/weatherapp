@@ -4,11 +4,10 @@ import axios from "axios";
 function Weather() {
   const [city, setCity] = useState("San Francisco");
   const [weatherData, setWeatherData] = useState(null);
-  const [forecastData, setForecastData] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Add your SheCodes API key locally
+  // SheCodes Weather API
   const apiKey = "94bo483a37241b0t66efb57f3864046e";
 
   // Format timestamp in the searched city's time zone
@@ -46,16 +45,6 @@ function Weather() {
     }).format(date);
   }
 
-  // Format forecast day
-  function formatDay(timestamp) {
-    const date = new Date(timestamp * 1000);
-
-    return date.toLocaleDateString("en-US", {
-      weekday: "short",
-      timeZone: "UTC",
-    });
-  }
-
   // Format weather icon URL
   function getIconUrl(iconUrl) {
     if (!iconUrl) {
@@ -65,7 +54,7 @@ function Weather() {
     return iconUrl.replace("http://", "https://");
   }
 
-  // Search for weather
+  // Search for live weather
   async function searchWeather(event) {
     event.preventDefault();
 
@@ -81,8 +70,6 @@ function Weather() {
 
     const currentUrl = "https://api.shecodes.io/weather/v1/current";
 
-    const forecastUrl = "https://api.shecodes.io/weather/v1/forecast";
-
     const params = {
       query: searchedCity,
       key: apiKey,
@@ -90,17 +77,11 @@ function Weather() {
     };
 
     try {
-      const currentResponse = await axios.get(currentUrl, {
+      const response = await axios.get(currentUrl, {
         params,
       });
 
-      const forecastResponse = await axios.get(forecastUrl, {
-        params,
-      });
-
-      setWeatherData(currentResponse.data);
-
-      setForecastData(forecastResponse.data.daily || []);
+      setWeatherData(response.data);
     } catch (error) {
       console.error("Weather API error:", error);
 
@@ -195,42 +176,6 @@ function Weather() {
               <span className="temperature-unit">°C</span>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Five-Day Forecast */}
-      <div className="weather-forecast">
-        <div className="row text-center">
-          {forecastData.length > 0 ? (
-            forecastData.slice(0, 5).map((forecast) => (
-              <div className="col" key={forecast.time}>
-                <div className="forecast-day">{formatDay(forecast.time)}</div>
-
-                <div className="forecast-icon">
-                  {forecast.condition?.icon_url ? (
-                    <img
-                      src={getIconUrl(forecast.condition.icon_url)}
-                      alt={forecast.condition.description || "Forecast weather"}
-                      width="45"
-                      height="45"
-                    />
-                  ) : (
-                    "☁️"
-                  )}
-                </div>
-
-                <div className="forecast-temperatures">
-                  <span>{Math.round(forecast.temperature.maximum)}°</span>
-
-                  <span>{Math.round(forecast.temperature.minimum)}°</span>
-                </div>
-              </div>
-            ))
-          ) : (
-            <p className="text-center">
-              Search for a city to see the forecast.
-            </p>
-          )}
         </div>
       </div>
     </>
