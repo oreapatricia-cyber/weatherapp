@@ -168,13 +168,27 @@ body {
    FOOTER
 ===================================== */
 
+/* Footer */
+
 footer {
   text-align: center;
   border-top: 1px solid #44445e;
   padding-top: 30px;
-  color: #c7c3d9;
+  color: #f8f5ff;
   font-size: 14px;
   line-height: 1.8;
+}
+
+/* Footer GitHub Link */
+
+footer a {
+  color: #b8a4e3;
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+footer a:hover {
+  color: #f4a6bc;
 }
 
 /* =====================================

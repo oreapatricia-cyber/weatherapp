@@ -7,14 +7,17 @@ function App() {
       <div className="container">
         <div className="weather-container">
           <Weather />
-          This project was coded by Patricia Orea and is{" "}
-          <a
-            href="https://github.com/oreapatricia-cyber/weatherapp"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            open-sourced on GitHub
-          </a>
+          <footer>
+            This project was coded by Patricia Orea and is{" "}
+            <a
+              href="https://github.com/oreapatricia-cyber/weatherapp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              open-sourced on GitHub
+            </a>
+            .
+          </footer>
         </div>
       </div>
     </div>
